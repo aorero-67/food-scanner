@@ -360,15 +360,21 @@
             colorPreview.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
             rgbValueText.innerText = `R${r} G${g} B${b} • H${Math.round(h)} S${Math.round(s)} L${Math.round(l)}`;
             
-            const isBlue = h >= 180 && h < 260 && s > 20 && l > 15 && l < 85;
-            const isPurple = h >= 260 && h <= 320 && s > 20 && l > 15 && l < 85;
+            const hasDetectableColor = s > 20 && l > 15 && l < 85;
+            // Initial hue ranges: blue, blue-purple transition, then purple.
+            const isBlue = h >= 180 && h < 250 && hasDetectableColor;
+            const isBluePurple = h >= 250 && h < 280 && hasDetectableColor;
+            const isPurple = h >= 280 && h <= 320 && hasDetectableColor;
 
             if (isPurple) {
-                statusText.innerText = "สด";
+                statusText.innerText = "ยังสด";
                 statusText.className = "text-base font-bold text-purple-600 mt-1";
+            } else if (isBluePurple) {
+                statusText.innerText = "เริ่มไม่สด";
+                statusText.className = "text-base font-bold text-indigo-600 mt-1";
             } else if (isBlue) {
-                statusText.innerText = "ไม่ควรรับประทาน";
-                statusText.className = "text-base font-bold text-sky-600 mt-1";
+                statusText.innerText = "เสีย (ไม่ควรรับประทาน)";
+                statusText.className = "text-base font-bold text-blue-600 mt-1";
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100]); 
             } else {
                 statusText.innerText = "ไม่สามารถระบุได้ กรุณาเล็งใหม่อีกครั้ง";
