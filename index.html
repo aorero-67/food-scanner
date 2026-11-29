@@ -360,15 +360,15 @@
             colorPreview.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
             rgbValueText.innerText = `R${r} G${g} B${b} • H${Math.round(h)} S${Math.round(s)} L${Math.round(l)}`;
             
-            const isRed = (h < 35 || h > 330) && s > 20 && l > 15 && l < 85;
-            const isGreen = h >= 60 && h <= 160 && s > 20 && l > 15 && l < 85;
+            const isBlue = h >= 180 && h < 260 && s > 20 && l > 15 && l < 85;
+            const isPurple = h >= 260 && h <= 320 && s > 20 && l > 15 && l < 85;
 
-            if (isGreen) {
-                statusText.innerText = "อาหารยังไม่บูด (ปลอดภัย)";
-                statusText.className = "text-base font-bold text-emerald-600 mt-1";
-            } else if (isRed) {
-                statusText.innerText = "อาหารบูดแล้ว! (ห้ามรับประทาน)";
-                statusText.className = "text-base font-bold text-red-600 mt-1";
+            if (isPurple) {
+                statusText.innerText = "สด";
+                statusText.className = "text-base font-bold text-purple-600 mt-1";
+            } else if (isBlue) {
+                statusText.innerText = "ไม่ควรรับประทาน";
+                statusText.className = "text-base font-bold text-sky-600 mt-1";
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100]); 
             } else {
                 statusText.innerText = "ไม่สามารถระบุได้ กรุณาเล็งใหม่อีกครั้ง";
